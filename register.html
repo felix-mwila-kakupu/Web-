@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TODO Website 2026 - Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>TODO</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </nav>
+</header>
+
+<main>
+  <form class="glass" onsubmit="register(event)">
+    <h2>Register</h2>
+    <input type="text" id="regUser" placeholder="Username" required>
+    <input type="password" id="regPass" placeholder="Password" required>
+    <input type="password" id="regConfirm" placeholder="Confirm Password" required>
+    <button>Register</button>
+  </form>
+</main>
+
+<script>
+function register(e){
+  e.preventDefault();
+  if(regPass.value !== regConfirm.value){
+    alert("Passwords do not match");
+    return;
+  }
+  localStorage.setItem("user", regUser.value);
+  localStorage.setItem("pass", regPass.value);
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TODO Website 2026 - Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>TODO</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </nav>
+</header>
+
+<main>
+  <div class="todo-box glass">
+    <h2>Dashboard</h2>
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <button onclick="addTask()">Add Task</button>
+    <ul id="taskList"></ul>
+  </div>
+</main>
+
+<script>
+function addTask(){
+  let task = taskInput.value;
+  if(task==="") return;
+  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+  tasks.push(task);
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  taskInput.value = "";
+  loadTasks();
+}
+
+function loadTasks(){
+  taskList.innerHTML = "";
+  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+  tasks.forEach((task, index) => {
+    taskList.innerHTML += `<li>${task} <span class="delete" onclick="deleteTask(${index})">Delete</span></li>`;
+  });
+}
+
+function deleteTask(index){
+  let tasks = JSON.parse(localStorage.getItem("tasks"));
+  tasks.splice(index,1);
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  loadTasks();
+}
+
+// Load tasks on page load
+loadTasks();
+</script>
+
+</body>
+</html>

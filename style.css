@@ -1,0 +1,113 @@
+/* Global Styles */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+  background-image: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)),
+                    url("https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Header */
+header {
+  padding: 15px 40px;
+  display: flex;
+  align-items: center;
+  background: rgba(30,64,175,0.45);
+  backdrop-filter: blur(8px);
+}
+
+header h1 { margin: 0; }
+
+nav {
+  margin-left: auto;
+}
+
+nav a {
+  margin-left: 15px;
+  padding: 8px 15px;
+  text-decoration: none;
+  color: white;
+  background: #2563eb;
+  border-radius: 5px;
+}
+
+nav a:hover {
+  background: #1d4ed8;
+}
+
+/* Glass Sections */
+.glass {
+  background: rgba(30,64,175,0.45);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 900px;
+  text-align: center;
+}
+
+/* Hero */
+.hero button, form button {
+  padding: 12px 25px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.hero button:hover, form button:hover { background: #1d4ed8; }
+
+/* Forms */
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 5px;
+  border: none;
+}
+
+/* Dashboard */
+.todo-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.todo-box li {
+  background: rgba(0,0,0,0.4);
+  margin: 5px 0;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 5px;
+}
+
+.delete {
+  background: red;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* Contact links */
+.contact a {
+  display: block;
+  color: #93c5fd;
+  margin: 10px 0;
+  text-decoration: none;
+}
+
+.contact a:hover { color: white; }
+
+/* Footer */
+footer {
+  padding: 20px;
+  text-align: center;
+  background: rgba(30,64,175,0.45);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
